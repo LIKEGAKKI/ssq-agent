@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  ssq-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ssq-agent
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # LLM 配置（必填）
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://one.glbai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-5.1-thinking}
+
+      # LLM 高级配置（可选）
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.7}
+      - LLM_MAX_TOKENS=${LLM_MAX_TOKENS:-2000}
+      - LLM_TIMEOUT=${LLM_TIMEOUT:-30}
+      - LLM_MAX_RETRIES=${LLM_MAX_RETRIES:-3}
+    volumes:
+      # 持久化数据库
+      - ./data:/app/data
+      # 持久化日志
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ssq-network
+
+networks:
+  ssq-network:
+    driver: bridge

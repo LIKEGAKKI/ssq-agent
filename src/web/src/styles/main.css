@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Tailwind CSS v4 主题配置 */
+@theme {
+  --color-primary: #1890ff;
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-error: #ff4d4f;
+  --color-ball-red: #dc2626;
+  --color-ball-blue: #2563eb;
+  --color-background: #f0f2f5;
+}
+
+/* 保留旧的 CSS 变量以兼容现有代码 */
+:root {
+  --ant-primary-color: #1890ff;
+  --ant-success-color: #52c41a;
+  --ant-error-color: #ff4d4f;
+  --ant-warning-color: #faad14;
+  --ball-red: #dc2626;
+  --ball-blue: #2563eb;
+  --background: #f0f2f5;
+}
+
+/* 全局样式重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 字体优化 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
